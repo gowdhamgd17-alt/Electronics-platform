@@ -1,5 +1,7 @@
 /**
- * Reader for KiCad PCB files (`.kicad_pcb`), KiCad 6 and newer.
+ * Reader for KiCad PCB files (`.kicad_pcb`), KiCad 4 to 10.
+ * KiCad 4 and 5 ("legacy") call footprints `module` and store arcs by centre
+ * and angle; KiCad 6+ use `footprint` and three-point arcs. Both are read.
  *
  * KiCad's file format is openly documented
  * (https://dev-docs.kicad.org/en/file-formats/sexpr-pcb/), which is why it is
@@ -38,7 +40,9 @@ import {
 import { localToBoard, rectCorners } from '../../geometry/transform';
 
 /** First file version written by KiCad 6.0 (footprints instead of modules). */
-export const MIN_SUPPORTED_VERSION = 20211014;
+export const KICAD6_VERSION = 20211014;
+/** KiCad 4.0 wrote "(version 4)"; older files are not supported. */
+export const MIN_SUPPORTED_VERSION = 4;
 
 export class BoardFileError extends Error {
   constructor(message: string) {
@@ -71,11 +75,12 @@ export function readKicadPcb(text: string, options: ReadOptions): BoardDocument 
   const versionNode = child(root, 'version');
   const version = num(versionNode?.items[1]);
   if (version === undefined) throw new BoardFileError('The file has no format version, so it cannot be read safely.');
-  if (version < MIN_SUPPORTED_VERSION || children(root, 'module').length > 0) {
+  if (version < MIN_SUPPORTED_VERSION) {
     throw new BoardFileError(
-      `This board was saved by KiCad 5 or older (format ${version}). Open and re-save it in KiCad 6 or newer, then try again.`,
+      `This board was saved by a very old KiCad version (format ${version}). Open and re-save it in a newer KiCad, then try again.`,
     );
   }
+  const legacy = version < KICAD6_VERSION;
 
   const warnings: string[] = [];
   const generator = str(child(root, 'generator')?.items[1]);
@@ -135,7 +140,7 @@ export function readKicadPcb(text: string, options: ReadOptions): BoardDocument 
   const boardBounds = emptyBounds();
   let unnamed = 0;
 
-  for (const fp of children(root, 'footprint')) {
+  for (const fp of [...children(root, 'footprint'), ...children(root, 'module')]) {
     const footprintName = str(fp.items[1]) ?? '';
     const side: BoardSide = str(child(fp, 'layer')?.items[1]) === 'B.Cu' ? 'bottom' : 'top';
     const at = child(fp, 'at');
@@ -287,6 +292,16 @@ export function readKicadPcb(text: string, options: ReadOptions): BoardDocument 
       const e = pointOf(child(g, 'end'));
       const c = [s, { x: e.x, y: s.y }, e, { x: s.x, y: e.y }];
       for (let i = 0; i < 4; i++) outline.push({ start: c[i], end: c[(i + 1) % 4] });
+    } else if (kind === 'gr_arc' && legacy) {
+      // legacy: (start = centre) (end = arc start point) (angle = sweep in degrees)
+      const c = pointOf(child(g, 'start'));
+      const s = pointOf(child(g, 'end'));
+      const sweep = ((num(child(g, 'angle')?.items[1]) ?? 0) * Math.PI) / 180;
+      const rot = (a: number): Point => ({
+        x: c.x + (s.x - c.x) * Math.cos(a) - (s.y - c.y) * Math.sin(a),
+        y: c.y + (s.x - c.x) * Math.sin(a) + (s.y - c.y) * Math.cos(a),
+      });
+      outline.push(...arcSegments(s, rot(sweep / 2), rot(sweep)));
     } else if (kind === 'gr_arc') {
       const s = pointOf(child(g, 'start'));
       const m = pointOf(child(g, 'mid'));

@@ -43,7 +43,7 @@ export function InspectorPanel({ state, dispatch }: Props) {
     body = (
       <div className="section">
         <h3>Board</h3>
-        <div className="big-id" style={{ fontSize: 15 }}>{board.title}</div>
+        <div className="big-id" style={{ fontSize: 15, fontFamily: 'var(--font-ui)' }}>{board.title}</div>
         <dl className="kv">
           <dt>Parts</dt><dd className="mono">{board.components.length}</dd>
           <dt>Pins</dt><dd className="mono">{board.pads.length}</dd>
@@ -176,6 +176,9 @@ export function InspectorPanel({ state, dispatch }: Props) {
             <dt>File</dt><dd className="mono" style={{ fontSize: 11 }}>{board.provenance.source}</dd>
             <dt>Format</dt><dd className="mono" style={{ fontSize: 11 }}>{board.provenance.format} v{board.provenance.formatVersion}</dd>
             {board.provenance.generator && (<><dt>Written by</dt><dd>{board.provenance.generator}</dd></>)}
+            {board.provenance.licence && (<><dt>Licence</dt><dd>{board.provenance.licence}</dd></>)}
+            {board.provenance.attribution && (<><dt>Design by</dt><dd>{board.provenance.attribution}</dd></>)}
+            {board.provenance.origin && (<><dt>Published at</dt><dd className="mono" style={{ fontSize: 11 }}>{board.provenance.origin}</dd></>)}
           </dl>
           <p className="muted" style={{ fontSize: 11, lineHeight: 1.5, margin: '8px 0 0' }}>
             Connections are read directly from this file. They have not been independently verified.

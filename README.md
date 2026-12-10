@@ -14,6 +14,11 @@ Release 1 focus: helping repair technicians inspect boards, find parts and trace
 - Data source panel: every board shows its file, format version and data status (**Imported**, never "Verified").
 - Clear, plain-English errors for damaged, truncated, unsupported or KiCad 5 files.
 
+- Device library: browse devices by brand, open a device's boards, add your own devices.
+- For any device: import a board file, or add a board photo and label its parts (marked User-created).
+- Bundled example: ZeroPhone (open-hardware phone, 4 boards, GPL-3.0, see `content/boards/zerophone-delta/`).
+- Reads KiCad 4 to 10 board files.
+
 Not yet: copper zones (filled areas) are not drawn (their nets are still listed), no schematic view,
 no proprietary boardview formats, no database or accounts.
 
@@ -28,11 +33,13 @@ no proprietary boardview formats, no database or accounts.
 | `npm run test:e2e` | Opens real boards in Chrome and checks the viewer end to end |
 | `npm run typecheck` | TypeScript type check |
 | `npm run web:dev` | Run the interface in a browser (no Electron), for UI work |
+| `npm run web:build` | Build the browser version into `dist-web/` |
 
 ## Structure
 
 ```
-src/core/        Engine: pure TypeScript, no UI. Board model, file readers, analysis.
+src/core/        Engine: pure TypeScript, no UI. Board model, file readers, analysis, device library model.
+content/         Bundled catalog (library/catalog.json) and openly licensed boards (boards/).
 src/main/        Electron main process: window, menu, safe file access.
 src/preload/     The only bridge between the interface and the OS (two functions).
 src/renderer/    React interface: shell, panels, board canvas, design tokens.

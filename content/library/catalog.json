@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "devices": [
+    {
+      "id": "zerophone-delta",
+      "domain": "mobile",
+      "brand": "ZeroPhone",
+      "model": "ZeroPhone",
+      "variant": "Delta",
+      "status": "imported",
+      "builtIn": true,
+      "note": "Open-hardware phone built around a Raspberry Pi Zero. Its board files are published by the ZeroPhone project under GPL-3.0, so they can be included here.",
+      "boards": [
+        {
+          "id": "zerophone-delta-back",
+          "name": "Back board",
+          "revision": "Delta",
+          "status": "imported",
+          "addedAt": "2026-12-10T00:00:00.000Z",
+          "source": {
+            "kind": "bundled",
+            "path": "zerophone-delta/main-back-board.kicad_pcb",
+            "licence": "GPL-3.0",
+            "origin": "https://github.com/ZeroPhone/ZeroPhone-PCBs (commit e6696c6, Delta revision)",
+            "attribution": "ZeroPhone project contributors"
+          }
+        },
+        {
+          "id": "zerophone-delta-front",
+          "name": "Front board",
+          "revision": "Delta",
+          "status": "imported",
+          "addedAt": "2026-12-10T00:00:00.000Z",
+          "source": {
+            "kind": "bundled",
+            "path": "zerophone-delta/front-board.kicad_pcb",
+            "licence": "GPL-3.0",
+            "origin": "https://github.com/ZeroPhone/ZeroPhone-PCBs (commit e6696c6, Delta revision)",
+            "attribution": "ZeroPhone project contributors"
+          }
+        },
+        {
+          "id": "zerophone-delta-keypad",
+          "name": "Keypad board",
+          "revision": "Delta",
+          "status": "imported",
+          "addedAt": "2026-12-10T00:00:00.000Z",
+          "source": {
+            "kind": "bundled",
+            "path": "zerophone-delta/keypad-board.kicad_pcb",
+            "licence": "GPL-3.0",
+            "origin": "https://github.com/ZeroPhone/ZeroPhone-PCBs (commit e6696c6, Delta revision)",
+            "attribution": "ZeroPhone project contributors"
+          }
+        },
+        {
+          "id": "zerophone-delta-battery",
+          "name": "18650 battery board",
+          "revision": "Delta",
+          "status": "imported",
+          "addedAt": "2026-12-10T00:00:00.000Z",
+          "source": {
+            "kind": "bundled",
+            "path": "zerophone-delta/battery-18650-board.kicad_pcb",
+            "licence": "GPL-3.0",
+            "origin": "https://github.com/ZeroPhone/ZeroPhone-PCBs (commit e6696c6, Delta revision)",
+            "attribution": "ZeroPhone project contributors"
+          }
+        }
+      ]
+    },
+    {
+      "id": "apple-iphone-12",
+      "domain": "mobile",
+      "brand": "Apple",
+      "model": "iPhone 12",
+      "status": "unverified",
+      "builtIn": true,
+      "note": "Catalog entry only. No board data is available for this device yet. Import a board file you have the rights to use, or add a board photo.",
+      "boards": []
+    },
+    {
+      "id": "apple-iphone-13",
+      "domain": "mobile",
+      "brand": "Apple",
+      "model": "iPhone 13",
+      "status": "unverified",
+      "builtIn": true,
+      "note": "Catalog entry only. No board data is available for this device yet. Import a board file you have the rights to use, or add a board photo.",
+      "boards": []
+    },
+    {
+      "id": "apple-iphone-14",
+      "domain": "mobile",
+      "brand": "Apple",
+      "model": "iPhone 14",
+      "status": "unverified",
+      "builtIn": true,
+      "note": "Catalog entry only. No board data is available for this device yet. Import a board file you have the rights to use, or add a board photo.",
+      "boards": []
+    },
+    {
+      "id": "apple-iphone-15",
+      "domain": "mobile",
+      "brand": "Apple",
+      "model": "iPhone 15",
+      "status": "unverified",
+      "builtIn": true,
+      "note": "Catalog entry only. No board data is available for this device yet. Import a board file you have the rights to use, or add a board photo.",
+      "boards": []
+    },
+    {
+      "id": "samsung-galaxy-s23",
+      "domain": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy S23",
+      "status": "unverified",
+      "builtIn": true,
+      "note": "Catalog entry only. No board data is available for this device yet. Import a board file you have the rights to use, or add a board photo.",
+      "boards": []
+    },
+    {
+      "id": "samsung-galaxy-a54-5g",
+      "domain": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A54 5G",
+      "status": "unverified",
+      "builtIn": true,
+      "note": "Catalog entry only. No board data is available for this device yet. Import a board file you have the rights to use, or add a board photo.",
+      "boards": []
+    },
+    {
+      "id": "samsung-galaxy-a14",
+      "domain": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A14",
+      "status": "unverified",
+      "builtIn": true,
+      "note": "Catalog entry only. No board data is available for this device yet. Import a board file you have the rights to use, or add a board photo.",
+      "boards": []
+    },
+    {
+      "id": "xiaomi-redmi-note-12",
+      "domain": "mobile",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 12",
+      "status": "unverified",
+      "builtIn": true,
+      "note": "Catalog entry only. No board data is available for this device yet. Import a board file you have the rights to use, or add a board photo.",
+      "boards": []
+    },
+    {
+      "id": "google-pixel-7",
+      "domain": "mobile",
+      "brand": "Google",
+      "model": "Pixel 7",
+      "status": "unverified",
+      "builtIn": true,
+      "note": "Catalog entry only. No board data is available for this device yet. Import a board file you have the rights to use, or add a board photo.",
+      "boards": []
+    },
+    {
+      "id": "google-pixel-8",
+      "domain": "mobile",
+      "brand": "Google",
+      "model": "Pixel 8",
+      "status": "unverified",
+      "builtIn": true,
+      "note": "Catalog entry only. No board data is available for this device yet. Import a board file you have the rights to use, or add a board photo.",
+      "boards": []
+    },
+    {
+      "id": "oneplus-oneplus-11",
+      "domain": "mobile",
+      "brand": "OnePlus",
+      "model": "OnePlus 11",
+      "status": "unverified",
+      "builtIn": true,
+      "note": "Catalog entry only. No board data is available for this device yet. Import a board file you have the rights to use, or add a board photo.",
+      "boards": []
+    },
+    {
+      "id": "nokia-105",
+      "domain": "mobile",
+      "brand": "Nokia",
+      "model": "105",
+      "status": "unverified",
+      "builtIn": true,
+      "note": "Catalog entry only. No board data is available for this device yet. Import a board file you have the rights to use, or add a board photo.",
+      "boards": []
+    }
+  ]
+}

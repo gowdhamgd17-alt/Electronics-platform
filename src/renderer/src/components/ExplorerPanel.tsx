@@ -1,19 +1,28 @@
-/** Left panel: search plus browsable lists of parts and nets. */
-import { forwardRef, useMemo, useState } from 'react';
+/** Left panel: device library, plus searchable parts and nets of the open board. */
+import { forwardRef, useMemo, useState, type ReactNode } from 'react';
 import type { ViewerAction, ViewerState } from '../state/viewerStore';
+
+export type ExplorerTab = 'devices' | 'parts' | 'nets';
 
 interface Props {
   state: ViewerState;
   dispatch: (a: ViewerAction) => void;
+  tab: ExplorerTab;
+  onTab(t: ExplorerTab): void;
+  /** Parts and nets only make sense while a board is shown. */
+  boardOpen: boolean;
+  devices: ReactNode;
 }
-
-type Tab = 'parts' | 'nets';
 const ROW_LIMIT = 500;
 
-export const ExplorerPanel = forwardRef<HTMLInputElement, Props>(function ExplorerPanel({ state, dispatch }, searchRef) {
+export const ExplorerPanel = forwardRef<HTMLInputElement, Props>(function ExplorerPanel(
+  { state, dispatch, tab: requestedTab, onTab: setTab, boardOpen, devices },
+  searchRef,
+) {
   const [query, setQuery] = useState('');
-  const [tab, setTab] = useState<Tab>('parts');
-  const { board, index, selection } = state;
+  const tab: ExplorerTab = boardOpen ? requestedTab : 'devices';
+  const { board: openBoard, index, selection } = state;
+  const board = boardOpen ? openBoard : null;
 
   const parts = useMemo(() => {
     if (!board || !index) return [];
@@ -45,6 +54,18 @@ export const ExplorerPanel = forwardRef<HTMLInputElement, Props>(function Explor
   return (
     <aside className="panel panel-left" aria-label="Explorer">
       <div className="panel-header">Explorer</div>
+      <div className="tabs" role="tablist">
+        <button className="tab" role="tab" aria-selected={tab === 'devices'} onClick={() => setTab('devices')}>
+          Devices
+        </button>
+        <button className="tab" role="tab" aria-selected={tab === 'parts'} onClick={() => setTab('parts')} disabled={!board}>
+          Parts <span className="muted mono">{board ? parts.length : ''}</span>
+        </button>
+        <button className="tab" role="tab" aria-selected={tab === 'nets'} onClick={() => setTab('nets')} disabled={!board}>
+          Nets <span className="muted mono">{board ? nets.length : ''}</span>
+        </button>
+      </div>
+      {tab === 'devices' ? devices : (<>
       <input
         ref={searchRef}
         className="search"
@@ -56,14 +77,6 @@ export const ExplorerPanel = forwardRef<HTMLInputElement, Props>(function Explor
         aria-label="Search parts and nets"
         spellCheck={false}
       />
-      <div className="tabs" role="tablist">
-        <button className="tab" role="tab" aria-selected={tab === 'parts'} onClick={() => setTab('parts')}>
-          Parts <span className="muted mono">{board ? parts.length : ''}</span>
-        </button>
-        <button className="tab" role="tab" aria-selected={tab === 'nets'} onClick={() => setTab('nets')}>
-          Nets <span className="muted mono">{board ? nets.length : ''}</span>
-        </button>
-      </div>
       <div className="list" role="listbox" aria-label={tab === 'parts' ? 'Parts' : 'Nets'}>
         {!board && <div className="empty-note">Open a board to see its parts and nets.</div>}
         {board && tab === 'parts' && parts.length === 0 && <div className="empty-note">No parts match “{query}”.</div>}
@@ -102,6 +115,7 @@ export const ExplorerPanel = forwardRef<HTMLInputElement, Props>(function Explor
             </button>
           ))}
       </div>
+      </>)}
     </aside>
   );
 });

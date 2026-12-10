@@ -4,7 +4,7 @@
  * arrays each time, which matters on boards with thousands of parts.
  */
 import type { BoardDocument, Component, Net, Pad, Point } from '../model/board';
-import { pointInRotatedRect } from '../geometry/transform';
+import { pointInPadShape } from '../geometry/transform';
 
 export interface NetSummary {
   net: Net;
@@ -80,7 +80,7 @@ export class BoardIndex {
     let bestArea = Infinity;
     for (const p of candidates) {
       if (!p.sides.some((s) => visibleSides.has(s))) continue;
-      if (!pointInRotatedRect(pt, p.position, p.width, p.height, p.rotation)) continue;
+      if (!pointInPadShape(pt, p)) continue;
       const area = p.width * p.height;
       if (area < bestArea) {
         best = p;

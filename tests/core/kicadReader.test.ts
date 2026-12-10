@@ -161,10 +161,8 @@ describe('error handling', () => {
     expect(() => readKicadPcb(text.slice(0, text.length / 2), { sourceName: 'x' })).toThrow(BoardFileError);
   });
 
-  it('rejects KiCad 5 boards and explains how to fix it', () => {
-    expect(() => readKicadPcb('(kicad_pcb (version 20171130) (module "R" (layer F.Cu)))', { sourceName: 'x' })).toThrow(
-      /KiCad 5 or older/,
-    );
+  it('rejects boards older than KiCad 4 and explains how to fix it', () => {
+    expect(() => readKicadPcb('(kicad_pcb (version 3) (module "R" (layer F.Cu)))', { sourceName: 'x' })).toThrow(/very old KiCad/);
   });
 
   it('rejects files with no version', () => {

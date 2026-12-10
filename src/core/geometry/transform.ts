@@ -47,3 +47,32 @@ export function pointInRotatedRect(p: Point, centre: Point, w: number, h: number
   const ly = dx * s + dy * c;
   return Math.abs(lx) <= w / 2 && Math.abs(ly) <= h / 2;
 }
+
+/**
+ * True if `p` lies on the copper of a pad, respecting its shape: circles and
+ * ovals (stadiums) exclude the corners of their bounding box. Rounded and
+ * custom shapes are treated as their rectangle (slightly generous).
+ */
+export function pointInPadShape(
+  p: Point,
+  pad: { position: Point; width: number; height: number; rotation: number; shape: string },
+): boolean {
+  const { position: c, width: w, height: h, rotation, shape } = pad;
+  const dx = p.x - c.x;
+  const dy = p.y - c.y;
+  const r = (rotation * Math.PI) / 180;
+  const cs = Math.cos(r);
+  const sn = Math.sin(r);
+  const lx = dx * cs - dy * sn;
+  const ly = dx * sn + dy * cs;
+  if (shape === 'circle') return Math.hypot(lx, ly) <= w / 2;
+  if (Math.abs(lx) > w / 2 || Math.abs(ly) > h / 2) return false;
+  if (shape === 'oval') {
+    const rad = Math.min(w, h) / 2;
+    // distance from the stadium's centre line segment
+    const ax = Math.max(0, Math.abs(lx) - (w / 2 - rad));
+    const ay = Math.max(0, Math.abs(ly) - (h / 2 - rad));
+    return Math.hypot(ax, ay) <= rad;
+  }
+  return true;
+}

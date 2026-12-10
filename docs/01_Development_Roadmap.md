@@ -9,6 +9,7 @@ Status key: Done · In progress · Next · Later. Decisions are tracked in the p
 | 1.1 | App foundation: Electron shell, secure file opening, design tokens | Done (v0.1.0) |
 | 1.2 | Board engine: format-independent board model, KiCad reader, net index | Done (v0.1.0) |
 | 1.3 | Board viewer: render, pan/zoom, click pin → highlight net, inspector, search | Done (v0.1.0) |
+| 1.3b | Device library, device pages, import board per device, board photo maps | Done (v0.2.0) |
 | 1.4 | Copper zones (filled areas) drawn; silkscreen and part outlines | Next |
 | 1.5 | Bottom-side mirrored view; multi-document tabs | Next |
 | 1.6 | Open standard manufacturing formats: IPC-2581 and ODB++ | Later |

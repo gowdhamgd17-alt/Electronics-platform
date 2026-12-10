@@ -26,6 +26,11 @@ export interface Provenance {
   generator?: string;
   status: DataStatus;
   importedAt: string;
+  /** Licence of the data, when known (e.g. "GPL-3.0" for an open-hardware design). */
+  licence?: string;
+  /** Where the original design was published. */
+  origin?: string;
+  attribution?: string;
 }
 
 export type BoardSide = 'top' | 'bottom';
