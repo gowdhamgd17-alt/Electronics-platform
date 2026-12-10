@@ -8,7 +8,13 @@ import { useViewerStore } from './state/viewerStore';
 import { BoardCanvas } from './canvas/BoardCanvas';
 import { ExplorerPanel } from './components/ExplorerPanel';
 import { InspectorPanel } from './components/InspectorPanel';
-import { onMenu, openBoardFile, readBrowserFile, type OpenResult } from './platform';
+import { isDesktop, onMenu, openBoardFile, readBrowserFile, type OpenResult } from './platform';
+
+/** Openly licensed demo board (KiCad demos, CC BY-SA 4.0), loaded on demand in the browser version. */
+const loadSample = async (): Promise<OpenResult> => {
+  const mod = await import('../../../tests/fixtures/kicad-demos/pic_programmer_kicad10.kicad_pcb?raw');
+  return { ok: true, fileName: 'sample_pic_programmer.kicad_pcb', text: mod.default };
+};
 
 export function App() {
   const [state, dispatch] = useViewerStore();
@@ -122,7 +128,11 @@ export function App() {
           <div className={`welcome${dragOver ? ' drag' : ''}`}>
             <h1>Open a board to start</h1>
             <p>Open a board file you have the rights to use. Click any pin to see its net and every part it connects to.</p>
-            <button className="btn primary" onClick={open}>Open board…</button>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button className="btn primary" onClick={open}>Open board…</button>
+              {!isDesktop && <button className="btn" style={{ border: '1px solid var(--border-strong)' }} onClick={() => void load(loadSample)}>Open sample board</button>}
+            </div>
+            {!isDesktop && <div className="formats">Sample: KiCad “PIC programmer” demo by the KiCad Developers, CC BY-SA 4.0</div>}
             <div className="formats">Supported now: KiCad .kicad_pcb (KiCad 6 and newer) · or drop a file here</div>
           </div>
         )}

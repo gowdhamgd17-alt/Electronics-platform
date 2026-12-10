@@ -12,7 +12,11 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "node tests/e2e/viewer.e2e.mjs"
+    "test:e2e": "node tests/e2e/viewer.e2e.mjs",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "dist:linux": "npm run build && electron-builder --linux",
+    "web:build": "vite build --config vite.web.config.mts"
   },
   "license": "UNLICENSED",
   "devDependencies": {
@@ -21,6 +25,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
     "electron-vite": "^6.0.0",
     "playwright": "1.63",
     "typescript": "^7.0.2",
@@ -30,5 +35,6 @@
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
-  }
+  },
+  "author": "Gowdham Ramasamy"
 }
