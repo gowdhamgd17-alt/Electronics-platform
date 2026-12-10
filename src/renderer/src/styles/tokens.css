@@ -1,0 +1,59 @@
+/*
+ * Design tokens (first draft, dark engineering theme).
+ * Every colour and size in the interface comes from here, so the design
+ * system phase can retune the whole app in one place.
+ */
+:root {
+  /* surfaces */
+  --surface-canvas: #0b0d10;
+  --surface-0: #0f1115;
+  --surface-1: #151820;
+  --surface-2: #1c2029;
+  --surface-3: #252a35;
+  --border: #2a303c;
+  --border-strong: #3a4252;
+
+  /* text */
+  --text-1: #e6e9ef;
+  --text-2: #a3abba;
+  --text-3: #6c7586;
+
+  /* accents */
+  --accent: #4da3ff;
+  --accent-weak: rgba(77, 163, 255, 0.16);
+  --highlight-net: #ffd24d;
+  --danger: #ff6b6b;
+  --warning: #f5b84a;
+  --success: #52c98c;
+
+  /* board rendering */
+  --board-edge: #d8c27a;
+  --copper-top: #c8553d;
+  --copper-bottom: #3d7cc8;
+  --pad-top: #d9a441;
+  --pad-bottom: #5a9bd8;
+  --pad-tht: #c9c9c9;
+  --via: #9aa3b2;
+  --silk: #e8e8e8;
+
+  /* type */
+  --font-ui: 'Inter', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 15px;
+
+  /* spacing (4px grid) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+
+  --radius: 4px;
+  --toolbar-h: 40px;
+  --statusbar-h: 24px;
+  --panel-left-w: 280px;
+  --panel-right-w: 300px;
+}
